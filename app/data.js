@@ -132,13 +132,17 @@ export const transactions = [
   { id: 't094', date: '2026-11-25', type: 'out', cat: 'komunikasi', note: 'Pulsa dua nomor', amount: 50000 },
   { id: 't095', date: '2026-11-26', type: 'out', cat: 'hiburan', note: 'Makan di luar sekeluarga', amount: 246000 },
   { id: 't096', date: '2026-11-26', type: 'out', cat: 'lainnya', note: 'Fotokopi & materai', amount: 45000 },
+  { id: 't097', date: '2026-11-27', type: 'out', cat: 'dapur', note: 'Belanja sayur & telur pagi', amount: 132000 },
+  { id: 't098', date: '2026-11-27', type: 'out', cat: 'transportasi', note: 'Isi ulang e-money & parkir', amount: 85000 },
+  { id: 't099', date: '2026-11-27', type: 'out', cat: 'hiburan', note: 'Camilan & film anak', amount: 68000 },
+  { id: 't100', date: '2026-11-27', type: 'out', cat: 'lainnya', note: 'Donasi Jumat & iuran kebersihan', amount: 100000 },
 ];
 
 // Target tabungan: saved = yang sudah terkumpul, monthly = setoran rutin per bulan.
 export const goals = [
-  { id: 'g1', name: 'Dana Darurat', target: 30000000, saved: 18750000, monthly: 1000000, deadline: '2027-06', icon: '🛟' },
-  { id: 'g2', name: 'Liburan ke Malang & Batu', target: 7500000, saved: 4200000, monthly: 500000, deadline: '2027-04', icon: '🏖️' },
-  { id: 'g3', name: 'Laptop Baru untuk Kerja', target: 12000000, saved: 3600000, monthly: 600000, deadline: '2027-08', icon: '💻' },
+  { id: 'g1', name: 'Dana Darurat', target: 30000000, saved: 18750000, monthly: 1000000, deadline: '2027-12', icon: '🛟' },
+  { id: 'g2', name: 'Liburan ke Malang & Batu', target: 7500000, saved: 4200000, monthly: 500000, deadline: '2027-05', icon: '🏖️' },
+  { id: 'g3', name: 'Laptop Baru untuk Kerja', target: 10000000, saved: 3600000, monthly: 800000, deadline: '2027-07', icon: '💻' },
 ];
 
 // Tagihan rutin tiap bulan: dueDay = tanggal jatuh tempo.

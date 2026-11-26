@@ -172,6 +172,34 @@ export function currentBalance() {
   return household.openingBalance + sum(txs, 'in') - sum(txs, 'out');
 }
 
+// Laju target tabungan dihitung dari bulan yang sedang dilihat: berapa bulan lagi dengan
+// setoran saat ini, kapan bulan tercapainya, dan berapa setoran yang dibutuhkan agar
+// proyeksi itu tidak melewati tenggat target.
+export function goalPace(goal, monthKey) {
+  const remaining = Math.max(0, goal.target - goal.saved);
+  const [goalYear, goalMonth] = goal.deadline.split('-').map(Number);
+  const [viewYear, viewMonth] = monthKey.split('-').map(Number);
+  const deadlineMonths = Math.max(0, (goalYear - viewYear) * 12 + (goalMonth - viewMonth));
+  const monthsNeeded = remaining === 0
+    ? 0
+    : goal.monthly > 0
+      ? Math.ceil(remaining / goal.monthly)
+      : Number.POSITIVE_INFINITY;
+  const requiredMonthly = remaining === 0
+    ? 0
+    : deadlineMonths > 0
+      ? Math.ceil(remaining / deadlineMonths)
+      : remaining;
+  return {
+    remaining,
+    deadlineMonths,
+    monthsNeeded,
+    projectedMonth: Number.isFinite(monthsNeeded) ? shiftMonth(monthKey, monthsNeeded) : null,
+    requiredMonthly,
+    status: remaining === 0 ? 'achieved' : monthsNeeded <= deadlineMonths ? 'on-track' : 'behind',
+  };
+}
+
 // Pemakaian per kategori pengeluaran pada satu bulan, terurut dari yang terbesar.
 export function categoryUsage(monthKey) {
   const txs = transactionsInMonth(monthKey);
@@ -182,6 +210,16 @@ export function categoryUsage(monthKey) {
       return { category: c, spent, ratio: c.limit > 0 ? spent / c.limit : 0 };
     })
     .sort((a, b) => b.spent - a.spent);
+}
+
+// Porsi pengeluaran yang diserap kategori-kategori terbesar pada satu bulan. Dashboard
+// memakainya untuk menunjukkan konsentrasi belanja tanpa mengulang hitungan di views.js.
+export function topSpendingShare(monthKey, count = 3) {
+  const totals = monthTotals(monthKey);
+  if (totals.expense <= 0) return 0;
+  return categoryUsage(monthKey)
+    .slice(0, count)
+    .reduce((acc, usage) => acc + usage.spent, 0) / totals.expense;
 }
 
 // Tren n bulan terakhir yang berakhir di monthKey: [{ month, income, expense }].

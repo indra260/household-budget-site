@@ -90,10 +90,27 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
 .chart { max-width: 100%; height: auto; }
 .chart-wide { width: 100%; }
 .chart-center-label { font-size: 12px; fill: var(--muted); }
-.chart-center-value { font-size: 19px; font-weight: 700; fill: var(--ink); }
+.chart-center-value { font-size: 16px; font-weight: 700; fill: var(--ink); }
 .chart-axis { font-size: 12px; fill: var(--muted); }
 .chart-empty { font-size: 13px; fill: var(--muted); }
-.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 0.9rem; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 0.9rem; flex: 1; min-width: 210px; }
+.legend li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #f0ead9; padding: 3px 0; }
+.legend li:last-child { border-bottom: none; }
+.legend-name { display: inline-flex; align-items: center; gap: 2px; }
+.legend-value { font-weight: 700; white-space: nowrap; }
+.donut-wrap .chart { width: 200px; flex: none; }
+.focus-box {
+  margin-top: 14px; padding: 11px 13px; border: 1px solid #eadfc6; border-radius: 10px;
+  background: #fffaf0; font-size: 0.92rem;
+}
+.usage-list-compact { gap: 8px; }
+.usage-list-compact .usage-top { font-size: 0.88rem; margin-bottom: 2px; }
+.usage-list-compact .bar { height: 8px; }
+.goal-status { margin: 8px 0 2px; }
+.pace-note {
+  margin: 8px 0 2px; padding: 9px 11px; border-radius: 9px;
+  background: #f3efe1; color: #555044; font-size: 0.9rem;
+}
 
 .tx-list { list-style: none; margin: 0; padding: 0; }
 .tx-row {
@@ -182,6 +199,11 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
   .form-grid { grid-template-columns: 1fr; }
   .form-grid .span-2 { grid-column: span 1; }
   .tx-row { flex-wrap: wrap; }
+  .donut-wrap { justify-content: center; }
+  .donut-wrap .chart { width: 190px; }
+  .legend { width: 100%; }
+  .legend li { gap: 8px; }
+  .legend-value { white-space: normal; text-align: right; }
   .tx-actions { margin-left: 50px; }
   .stat-value { font-size: 1.3rem; }
   h1 { font-size: 1.45rem; }

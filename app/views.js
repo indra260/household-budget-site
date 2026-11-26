@@ -3,10 +3,10 @@
 // aksi nyata di main.js. Rute hash: #/ (dashboard), #/transaksi, #/anggaran, #/perencana.
 
 import { donutChart, trendChart, usageBarColor } from './charts.js';
-import { dateLabel, esc, monthLabel, percent, rupiah, rupiahShort, shiftMonth } from './format.js';
+import { dateLabel, esc, monthLabel, percent, rupiah, shiftMonth } from './format.js';
 import {
   categoryById, categoryUsage, currentBalance, getBills, getCategories, getGoals, getHousehold,
-  monthTotals, monthsWithData, rule503020, transactionsInMonth, trend,
+  goalPace, monthTotals, monthsWithData, rule503020, topSpendingShare, transactionsInMonth, trend,
 } from './store.js';
 
 export function monthOptions(selected) {
@@ -92,7 +92,7 @@ export function dashboardView(month) {
   <section class="grid-2">
     <article class="card">
       <div class="card-head"><h2>Anggaran per Kategori</h2><a href="#/anggaran">Atur anggaran →</a></div>
-      <ul class="usage-list">
+      <ul class="usage-list usage-list-compact">
         ${usage.map((u) => `<li>
           <div class="usage-top"><span>${u.category.icon} ${esc(u.category.name)}</span><span>${rupiah(u.spent)} <small>/ ${rupiah(u.category.limit)}</small></span></div>
           ${usageBar(u)}
@@ -101,8 +101,17 @@ export function dashboardView(month) {
     </article>
     <article class="card">
       <div class="card-head"><h2>Pengeluaran per Kategori</h2><a href="#/transaksi">Lihat transaksi →</a></div>
-      <div class="donut-wrap">${donutChart(usage)}
-        <ul class="legend">${usage.filter((u) => u.spent > 0).map((u) => `<li><span class="dot" style="background:${u.category.color}"></span>${esc(u.category.name)} · ${rupiahShort(u.spent)}</li>`).join('')}</ul>
+      <div class="donut-wrap">${donutChart(usage, 200)}
+        <ul class="legend">${usage.filter((u) => u.spent > 0).slice(0, 5).map((u) => `<li><span class="legend-name"><span class="dot" style="background:${u.category.color}"></span>${esc(u.category.name)}</span><span class="legend-value">${percent(totals.expense ? u.spent / totals.expense : 0)} · ${rupiah(u.spent)}</span></li>`).join('')}</ul>
+      </div>
+      <div class="focus-box">
+        <strong>Fokus bulan ini:</strong>
+        ${(() => {
+          const risk = [...usage].filter((u) => u.category.limit > 0).sort((a, b) => b.ratio - a.ratio)[0];
+          return risk
+            ? `${esc(risk.category.name)} terpakai ${percent(risk.ratio)} dan tersisa ${rupiah(risk.category.limit - risk.spent)}. Tiga kategori terbesar menyerap ${percent(topSpendingShare(month))} dari seluruh pengeluaran.`
+            : 'Belum ada kategori yang perlu diwaspadai bulan ini.';
+        })()}
       </div>
     </article>
   </section>
@@ -265,15 +274,32 @@ export function budgetView(month) {
 
 function goalCard(goal, month) {
   const ratio = goal.target > 0 ? goal.saved / goal.target : 0;
-  const remaining = goal.target - goal.saved;
-  const monthsLeft = goal.monthly > 0 && remaining > 0 ? Math.ceil(remaining / goal.monthly) : 0;
-  const projected = remaining <= 0 ? 'Sudah tercapai 🎉' : `Perkiraan tercapai ${monthLabel(shiftMonth(month, monthsLeft))} (${monthsLeft} bulan lagi)`;
+  const pace = goalPace(goal, month);
+  const projected = pace.status === 'achieved'
+    ? 'Sudah tercapai 🎉'
+    : pace.projectedMonth
+      ? `Perkiraan tercapai ${monthLabel(pace.projectedMonth)} (${pace.monthsNeeded} bulan lagi)`
+      : 'Belum ada proyeksi — setoran rutin masih nol';
+  const paceBadge = pace.status === 'achieved'
+    ? '<span class="badge ok">Tercapai</span>'
+    : pace.status === 'on-track'
+      ? '<span class="badge ok">Sesuai jalur</span>'
+      : '<span class="badge warn">Perlu dikejar</span>';
+  const paceAdvice = pace.status === 'behind'
+    ? `<p class="pace-note">Agar tepat tenggat, naikkan setoran menjadi <strong>${rupiah(pace.requiredMonthly)}/bulan</strong> (kurang ${rupiah(pace.requiredMonthly - goal.monthly)} dari sekarang).</p>`
+    : pace.status === 'on-track'
+      ? `<p class="pace-note">${pace.deadlineMonths === pace.monthsNeeded
+        ? 'Proyeksi tiba tepat pada bulan tenggat bila setoran ini dipertahankan.'
+        : `Proyeksi tiba ${pace.deadlineMonths - pace.monthsNeeded} bulan lebih awal dari tenggat bila setoran ini dipertahankan.`}</p>`
+      : '';
   return `<article class="card goal-card">
     <div class="budget-head"><span class="tx-icon">${goal.icon}</span><h2>${esc(goal.name)}</h2>
       <button type="button" class="btn-small btn-danger" data-action="delete-goal" data-id="${goal.id}">Hapus</button></div>
     <p class="budget-nums">${rupiah(goal.saved)} <small>dari ${rupiah(goal.target)} · ${percent(ratio)}</small></p>
     <div class="bar"><span style="width:${Math.min(100, Math.round(ratio * 100))}%;background:#2e7d5b"></span></div>
+    <p class="goal-status">${paceBadge}</p>
     <p class="note">Setoran rutin ${rupiah(goal.monthly)}/bulan · tenggat ${monthLabel(goal.deadline)}.<br>${projected}</p>
+    ${paceAdvice}
     <form class="limit-form" data-action-form="add-goal-fund" data-id="${goal.id}">
       <label>Tambah dana (Rp)<input type="number" name="amount" min="1000" step="any" placeholder="cth. 250000" required></label>
       <button type="submit" class="btn-small">Tambah</button>

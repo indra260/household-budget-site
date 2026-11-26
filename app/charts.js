@@ -1,11 +1,12 @@
 // Grafik Serambi digambar sebagai SVG dari data langsung — tanpa pustaka luar, tanpa canvas,
 // jadi selalu tajam di screenshot maupun di ponsel dan tidak memuat apa pun dari jaringan.
 
-import { esc, monthShort, rupiah, rupiahShort } from './format.js';
+import { esc, monthShort, rupiah } from './format.js';
 
 // Donat pemakaian per kategori. usage = [{ category, spent }] dari store.categoryUsage().
-// Bagian yang nol dilewati; di tengah tertulis total pengeluaran.
-export function donutChart(usage, size = 220) {
+// Bagian yang nol dilewati; di tengah tertulis total pengeluaran persis, agar angka pada
+// grafik selalu sama dengan kartu pengeluaran dan total pada halaman Transaksi.
+export function donutChart(usage, size = 200) {
   const total = usage.reduce((acc, u) => acc + u.spent, 0);
   const cx = size / 2;
   const cy = size / 2;
@@ -36,13 +37,13 @@ export function donutChart(usage, size = 220) {
     parts.push(
       `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} ` +
       `L ${xi1.toFixed(1)} ${yi1.toFixed(1)} A ${inner} ${inner} 0 ${large} 0 ${xi0.toFixed(1)} ${yi0.toFixed(1)} Z" ` +
-      `fill="${u.category.color}"><title>${esc(u.category.name)}: ${rupiah(u.spent)}</title></path>`,
+      `fill="${u.category.color}" stroke="#fff" stroke-width="1.5"><title>${esc(u.category.name)}: ${rupiah(u.spent)}</title></path>`,
     );
   }
   return `<svg viewBox="0 0 ${size} ${size}" class="chart" role="img" aria-label="Grafik pengeluaran per kategori">
     ${parts.join('')}
     <text x="${cx}" y="${cy - 8}" text-anchor="middle" class="chart-center-label">Total keluar</text>
-    <text x="${cx}" y="${cy + 16}" text-anchor="middle" class="chart-center-value">${rupiahShort(total)}</text>
+    <text x="${cx}" y="${cy + 16}" text-anchor="middle" class="chart-center-value">${rupiah(total)}</text>
   </svg>`;
 }
 
