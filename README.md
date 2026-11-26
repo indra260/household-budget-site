@@ -10,7 +10,9 @@ make.fun [“Make the best household budget site”](https://make.fun/c/best-hou
 
 Situs ini menampilkan keuangan contoh **Keluarga Prasetyo** dari Yogyakarta (Juni–November
 2026) agar setiap halaman langsung terisi angka asli; semua isinya bisa diubah dari dalam
-situs dan tersimpan di `localStorage` peramban.
+situs dan tersimpan di `localStorage` peramban. Dashboard menyorot kategori yang paling
+mepet ke batasnya dan porsi tiga kategori terbesar, sedangkan Perencana menilai apakah
+setoran tiap target cukup cepat untuk tenggatnya.
 
 ## Fitur
 
@@ -48,8 +50,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | --- | --- |
 | `main.ts` | Program penyerahan: menyalin `app/` dan `screenshots/`, menulis `dossier.json` |
 | `app/index.html` | Kerangka halaman, navigasi |
-| `app/data.js` | Data contoh: kategori, 96 transaksi, target tabungan, tagihan |
-| `app/store.js` | State & seluruh perhitungan (total, pemakaian, tren, 50/30/20), persistensi localStorage |
+| `app/data.js` | Data contoh: kategori, 100 transaksi, target tabungan, tagihan |
+| `app/store.js` | State & seluruh perhitungan (total, pemakaian, laju target, tren, 50/30/20), persistensi localStorage |
 | `app/format.js` | Format Rupiah, tanggal, dan bulan Bahasa Indonesia |
 | `app/charts.js` | Grafik SVG: donat kategori & batang tren |
 | `app/views.js` | Keempat halaman sebagai fungsi HTML |
