@@ -92,6 +92,7 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
 .chart-center-label { font-size: 12px; fill: var(--muted); }
 .chart-center-value { font-size: 16px; font-weight: 700; fill: var(--ink); }
 .chart-axis { font-size: 12px; fill: var(--muted); }
+.chart-value { font-size: 11px; font-weight: 700; }
 .chart-empty { font-size: 13px; fill: var(--muted); }
 .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 0.9rem; flex: 1; min-width: 210px; }
 .legend li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #f0ead9; padding: 3px 0; }
@@ -166,11 +167,22 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
 
 .budget-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
 .budget-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+/* Badge status di kartu anggaran boleh membungkus ke baris baru: kalau tidak, teks
+   "Hampir habis · sisa Rp…" yang tidak bisa putus memaksa lebar minimum kartu dan
+   grid 3 kolom meluber keluar viewport desktop. */
+.budget-card .budget-head { flex-wrap: wrap; }
+.budget-card .badge { white-space: normal; }
 .budget-head h2 { margin: 0; flex: 1; }
 .budget-nums { font-size: 1.15rem; font-weight: 700; margin: 4px 0 8px; }
 .budget-nums small { color: var(--muted); font-weight: 400; font-size: 0.88rem; }
 .limit-form { display: flex; gap: 8px; align-items: end; margin-top: 12px; }
 .limit-form label { flex: 1; }
+/* Kartu di grid 3 kolom harus boleh menyusut di bawah lebar minimum kontennya
+   (input angka + tombol "Simpan Batas" memaksa lebar minimum ~390px dan grid
+   meluber keluar viewport desktop): izinkan kartu dan input menyusut. */
+.budget-grid > * { min-width: 0; }
+.limit-form label { min-width: 0; }
+.limit-form input { width: 100%; min-width: 0; }
 .badge { font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
 .badge.ok { background: #e2f0e7; color: var(--green); }
 .badge.warn { background: #fdeedd; color: #9c5a1d; }

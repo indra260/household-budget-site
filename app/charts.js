@@ -1,7 +1,7 @@
 // Grafik Serambi digambar sebagai SVG dari data langsung — tanpa pustaka luar, tanpa canvas,
 // jadi selalu tajam di screenshot maupun di ponsel dan tidak memuat apa pun dari jaringan.
 
-import { esc, monthShort, rupiah } from './format.js';
+import { esc, monthShort, rupiah, rupiahShort } from './format.js';
 
 // Donat pemakaian per kategori. usage = [{ category, spent }] dari store.categoryUsage().
 // Bagian yang nol dilewati; di tengah tertulis total pengeluaran persis, agar angka pada
@@ -52,7 +52,8 @@ export function trendChart(rows, width = 640, height = 240) {
   const max = Math.max(1, ...rows.flatMap((r) => [r.income, r.expense]));
   const padLeft = 8;
   const padBottom = 26;
-  const padTop = 18;
+  // Ruang di atas batang untuk label angka (Rp8,5 jt) agar tidak terpotong.
+  const padTop = 32;
   const plotH = height - padBottom - padTop;
   const groupW = (width - padLeft * 2) / rows.length;
   const barW = Math.min(26, groupW / 3);
@@ -65,6 +66,8 @@ export function trendChart(rows, width = 640, height = 240) {
     parts.push(
       `<rect x="${(gx - barW - 3).toFixed(1)}" y="${(base - inH).toFixed(1)}" width="${barW}" height="${inH.toFixed(1)}" rx="4" fill="#2e7d5b"><title>Pemasukan ${monthShort(row.month)}: ${rupiah(row.income)}</title></rect>`,
       `<rect x="${(gx + 3).toFixed(1)}" y="${(base - outH).toFixed(1)}" width="${barW}" height="${outH.toFixed(1)}" rx="4" fill="#e07a3f"><title>Pengeluaran ${monthShort(row.month)}: ${rupiah(row.expense)}</title></rect>`,
+      `<text x="${(gx - barW / 2 - 1.5).toFixed(1)}" y="${(base - inH - 5).toFixed(1)}" text-anchor="middle" class="chart-value" fill="#2e7d5b">${rupiahShort(row.income)}</text>`,
+      `<text x="${(gx + barW / 2 + 4.5).toFixed(1)}" y="${(base - outH - 5).toFixed(1)}" text-anchor="middle" class="chart-value" fill="#b45f22">${rupiahShort(row.expense)}</text>`,
       `<text x="${gx}" y="${height - 8}" text-anchor="middle" class="chart-axis">${monthShort(row.month)}</text>`,
     );
   });

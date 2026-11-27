@@ -102,7 +102,7 @@ export function dashboardView(month) {
     <article class="card">
       <div class="card-head"><h2>Pengeluaran per Kategori</h2><a href="#/transaksi">Lihat transaksi →</a></div>
       <div class="donut-wrap">${donutChart(usage, 200)}
-        <ul class="legend">${usage.filter((u) => u.spent > 0).slice(0, 5).map((u) => `<li><span class="legend-name"><span class="dot" style="background:${u.category.color}"></span>${esc(u.category.name)}</span><span class="legend-value">${percent(totals.expense ? u.spent / totals.expense : 0)} · ${rupiah(u.spent)}</span></li>`).join('')}</ul>
+        <ul class="legend">${usage.filter((u) => u.spent > 0).map((u) => `<li><span class="legend-name"><span class="dot" style="background:${u.category.color}"></span>${esc(u.category.name)}</span><span class="legend-value">${percent(totals.expense ? u.spent / totals.expense : 0)} · ${rupiah(u.spent)}</span></li>`).join('')}</ul>
       </div>
       <div class="focus-box">
         <strong>Fokus bulan ini:</strong>
