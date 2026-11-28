@@ -16,10 +16,12 @@ setoran tiap target cukup cepat untuk tenggatnya.
 
 ## Fitur
 
-- **Dashboard** — saldo saat ini, pemasukan & pengeluaran bulan terpilih, sisa anggaran,
-  rasio menabung, batang pemakaian per kategori, donat pengeluaran per kategori (SVG),
-  grafik tren pemasukan vs pengeluaran 6 bulan, transaksi terakhir, tagihan rutin, dan
-  tips hemat yang dihitung dari data bulan itu sendiri.
+- **Dashboard** — saldo saat ini, pemasukan & pengeluaran bulan terpilih (dengan selisih
+  persen terhadap bulan sebelumnya), sisa anggaran, rasio menabung, batang pemakaian per
+  kategori, batang mendatar pengeluaran per kategori terurut dari terbesar dengan label
+  rupiah + persen di tiap batang (SVG, palet aman buta warna Okabe–Ito), grafik tren
+  pemasukan vs pengeluaran 6 bulan bergaris bantu skala, transaksi terakhir, tagihan
+  rutin, dan tips hemat yang dihitung dari data bulan itu sendiri.
 - **Transaksi** — daftar lengkap dengan filter bulan, kategori, jenis, dan pencarian
   catatan; tambah, ubah, dan hapus transaksi lewat form; total masuk/keluar mengikuti filter.
 - **Anggaran** — batas bulanan untuk 9 kategori pengeluaran dengan indikator pemakaian
@@ -28,7 +30,8 @@ setoran tiap target cukup cepat untuk tenggatnya.
   dan target baru; kalkulator target tabungan (kapan tercapai & setoran untuk tenggat);
   simulasi hemat per kategori (efek per bulan, per tahun, dan ke sisa anggaran); panel
   aturan 50/30/20; daftar tagihan rutin dengan status lunas terbaca dari transaksi.
-- **Responsif** — tata letak menyesuaikan ponsel (lihat `screenshots/4-dashboard-phone.jpg`).
+- **Responsif** — tata letak menyesuaikan ponsel: kartu, grid anggaran, dan formulir
+  runtuh rapi ke satu kolom di layar sempit.
 
 ## Menjalankan
 
@@ -53,12 +56,12 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | `app/data.js` | Data contoh: kategori, 100 transaksi, target tabungan, tagihan |
 | `app/store.js` | State & seluruh perhitungan (total, pemakaian, laju target, tren, 50/30/20), persistensi localStorage |
 | `app/format.js` | Format Rupiah, tanggal, dan bulan Bahasa Indonesia |
-| `app/charts.js` | Grafik SVG: donat kategori & batang tren |
+| `app/charts.js` | Grafik SVG: batang kategori terurut, donat, & batang tren bergaris bantu |
 | `app/views.js` | Keempat halaman sebagai fungsi HTML |
 | `app/main.js` | Router hash & penghubung semua form/tombol ke aksi |
 | `app/style.css` | Seluruh gaya & tata letak responsif |
 | `vendor/makefun-frontend.ts` | Pustaka dossier make.fun (vendored, tidak diubah) |
-| `screenshots/` | 4 tangkapan layar situs yang berjalan (3 desktop, 1 ponsel) |
+| `screenshots/` | 4 tangkapan layar situs yang berjalan (dashboard persegi + 3 halaman desktop) |
 
 ## Lisensi
 
