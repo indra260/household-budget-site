@@ -93,6 +93,9 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
 .chart-center-value { font-size: 16px; font-weight: 700; fill: var(--ink); }
 .chart-axis { font-size: 12px; fill: var(--muted); }
 .chart-value { font-size: 11px; font-weight: 700; }
+.chart-cat { font-size: 12.5px; fill: var(--ink); }
+.chart-cat-value { font-size: 12px; font-weight: 700; fill: var(--ink); }
+.catbars-note { margin: 0 0 10px; }
 .chart-empty { font-size: 13px; fill: var(--muted); }
 .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 0.9rem; flex: 1; min-width: 210px; }
 .legend li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #f0ead9; padding: 3px 0; }

@@ -2,7 +2,7 @@
 // kosong: setiap tampilan diisi angka asli dari data, dan setiap tombol/form dihubungkan ke
 // aksi nyata di main.js. Rute hash: #/ (dashboard), #/transaksi, #/anggaran, #/perencana.
 
-import { donutChart, trendChart, usageBarColor } from './charts.js';
+import { categoryBars, trendChart, usageBarColor } from './charts.js';
 import { dateLabel, esc, monthLabel, percent, rupiah, shiftMonth } from './format.js';
 import {
   categoryById, categoryUsage, currentBalance, getBills, getCategories, getGoals, getHousehold,
@@ -66,9 +66,20 @@ function savingsTips(month) {
   return tips;
 }
 
+// Selisih persen terhadap bulan sebelumnya, untuk catatan kartu KPI dashboard.
+// Kosong bila bulan sebelumnya tidak punya angka pembanding (mis. bulan pertama data).
+function deltaNote(current, previous, upIsBad) {
+  if (!previous || previous <= 0 || current === previous) return '';
+  const diff = (current - previous) / previous;
+  const up = diff > 0;
+  const word = up === upIsBad ? 'naik' : 'turun';
+  return ` · ${word} ${percent(Math.abs(diff))} dari bulan lalu`;
+}
+
 export function dashboardView(month) {
   const hh = getHousehold();
   const totals = monthTotals(month);
+  const prev = monthTotals(shiftMonth(month, -1));
   const usage = categoryUsage(month);
   const recent = transactionsInMonth(month).slice(0, 6);
   const bills = getBills();
@@ -84,8 +95,8 @@ export function dashboardView(month) {
 
   <section class="cards">
     <article class="card stat"><h3>Saldo Saat Ini</h3><p class="stat-value">${rupiah(currentBalance())}</p><p class="stat-note">Semua rekening, per transaksi terakhir</p></article>
-    <article class="card stat"><h3>Pemasukan · ${monthLabel(month).split(' ')[0]}</h3><p class="stat-value in">${rupiah(totals.income)}</p><p class="stat-note">${totals.count} transaksi tercatat bulan ini</p></article>
-    <article class="card stat"><h3>Pengeluaran · ${monthLabel(month).split(' ')[0]}</h3><p class="stat-value out">${rupiah(totals.expense)}</p><p class="stat-note">Dari anggaran total ${rupiah(totals.budgetTotal)}</p></article>
+    <article class="card stat"><h3>Pemasukan · ${monthLabel(month).split(' ')[0]}</h3><p class="stat-value in">${rupiah(totals.income)}</p><p class="stat-note">${totals.count} transaksi tercatat bulan ini${deltaNote(totals.income, prev.income, false)}</p></article>
+    <article class="card stat"><h3>Pengeluaran · ${monthLabel(month).split(' ')[0]}</h3><p class="stat-value out">${rupiah(totals.expense)}</p><p class="stat-note">Dari anggaran total ${rupiah(totals.budgetTotal)}${deltaNote(totals.expense, prev.expense, true)}</p></article>
     <article class="card stat"><h3>Sisa Anggaran</h3><p class="stat-value">${rupiah(totals.remaining)}</p><p class="stat-note">Rasio menabung bulan ini ${percent(Math.max(0, savingsRate))}</p></article>
   </section>
 
@@ -101,9 +112,8 @@ export function dashboardView(month) {
     </article>
     <article class="card">
       <div class="card-head"><h2>Pengeluaran per Kategori</h2><a href="#/transaksi">Lihat transaksi →</a></div>
-      <div class="donut-wrap">${donutChart(usage, 200)}
-        <ul class="legend">${usage.filter((u) => u.spent > 0).map((u) => `<li><span class="legend-name"><span class="dot" style="background:${u.category.color}"></span>${esc(u.category.name)}</span><span class="legend-value">${percent(totals.expense ? u.spent / totals.expense : 0)} · ${rupiah(u.spent)}</span></li>`).join('')}</ul>
-      </div>
+      <p class="note catbars-note">Terurut dari terbesar — total ${rupiah(totals.expense)} bulan ini. Panjang batang sebanding dengan rupiahnya, jadi kategori terbesar langsung terlihat tanpa menebak irisan grafik lingkaran.</p>
+      ${categoryBars(usage, totals.expense)}
       <div class="focus-box">
         <strong>Fokus bulan ini:</strong>
         ${(() => {
@@ -117,7 +127,7 @@ export function dashboardView(month) {
   </section>
 
   <section class="card">
-    <div class="card-head"><h2>Tren 6 Bulan Terakhir</h2><span class="legend-inline"><span class="dot" style="background:#2e7d5b"></span> Pemasukan <span class="dot" style="background:#e07a3f"></span> Pengeluaran</span></div>
+    <div class="card-head"><h2>Tren 6 Bulan Terakhir</h2><span class="legend-inline"><span class="dot" style="background:#009e73"></span> Pemasukan <span class="dot" style="background:#d55e00"></span> Pengeluaran</span></div>
     ${trendChart(trend(month, 6))}
   </section>
 
@@ -264,7 +274,7 @@ export function budgetView(month) {
 
   <section class="card">
     <h2>Cara membaca halaman ini</h2>
-    <p class="note">Batang hijau berarti pemakaian masih di bawah 85% batas, oranye berarti hampir habis, dan merah berarti sudah melewati batas.
+    <p class="note">Batang hijau berarti pemakaian masih di bawah 85% batas, kuning berarti hampir habis, dan oranye kemerahan berarti sudah melewati batas.
     Naikkan batas hanya bila memang kebutuhan tetap bertambah — batas yang terlalu longgar membuat peringatan tidak berguna.
     Total semua batas saat ini ${rupiah(totals.budgetTotal)} per bulan, sedangkan pemasukan ${monthLabel(month)} sebesar ${rupiah(totals.income)}.</p>
   </section>`;
@@ -322,9 +332,9 @@ export function plannerView({ month, calc = null, sim = null }) {
   const simSpent = usage.find((u) => u.category.id === simUse.cat)?.spent ?? 0;
   const simSaveMonth = Math.round((simSpent * simUse.pct) / 100);
   const ruleRows = [
-    { label: 'Kebutuhan (anjuran 50%)', value: rule.needs, target: 0.5, color: '#4a7fb5' },
-    { label: 'Keinginan (anjuran 30%)', value: rule.wants, target: 0.3, color: '#e08bb0' },
-    { label: 'Tabungan & sisa (anjuran 20%)', value: rule.saved, target: 0.2, color: '#2e7d5b' },
+    { label: 'Kebutuhan (anjuran 50%)', value: rule.needs, target: 0.5, color: '#0072b2' },
+    { label: 'Keinginan (anjuran 30%)', value: rule.wants, target: 0.3, color: '#cc79a7' },
+    { label: 'Tabungan & sisa (anjuran 20%)', value: rule.saved, target: 0.2, color: '#009e73' },
   ];
   const calcResult = calc
     ? (() => {

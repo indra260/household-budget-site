@@ -4,6 +4,9 @@
 // tersimpan di localStorage dan data di bawah ini hanya dipakai pada kunjungan pertama.
 //
 // Kategori pengeluaran punya "limit" = batas anggaran per bulan. Kategori pemasukan limit 0.
+// Warna kategori memakai palet Okabe–Ito yang aman untuk buta warna (dengan ungu/abu
+// sebagai pelengkap kategori ke-8/9), agar batang dan legenda tetap bisa dibedakan
+// pembaca dengan penglihatan warna terbatas sekalipun.
 
 export const household = {
   name: 'Keluarga Prasetyo',
@@ -14,18 +17,18 @@ export const household = {
 };
 
 export const categories = [
-  { id: 'gaji', name: 'Gaji', kind: 'in', limit: 0, color: '#2e7d5b', icon: '💼' },
-  { id: 'usaha', name: 'Usaha Sampingan', kind: 'in', limit: 0, color: '#4c9a6c', icon: '🧁' },
-  { id: 'masuk-lain', name: 'Pemasukan Lain', kind: 'in', limit: 0, color: '#7fb069', icon: '🎁' },
-  { id: 'dapur', name: 'Belanja Dapur', kind: 'out', limit: 3200000, color: '#e07a3f', icon: '🛒' },
-  { id: 'transportasi', name: 'Transportasi', kind: 'out', limit: 900000, color: '#4a7fb5', icon: '🛵' },
-  { id: 'utilitas', name: 'Listrik & Air', kind: 'out', limit: 750000, color: '#e3b505', icon: '💡' },
-  { id: 'sekolah', name: 'Sekolah Anak', kind: 'out', limit: 1500000, color: '#8e6cc8', icon: '🎒' },
-  { id: 'kesehatan', name: 'Kesehatan', kind: 'out', limit: 600000, color: '#d95d6a', icon: '🩺' },
-  { id: 'rumah', name: 'Rumah & Perabot', kind: 'out', limit: 500000, color: '#a26769', icon: '🏠' },
-  { id: 'komunikasi', name: 'Pulsa & Internet', kind: 'out', limit: 350000, color: '#3f8f8a', icon: '📶' },
-  { id: 'hiburan', name: 'Hiburan', kind: 'out', limit: 450000, color: '#e08bb0', icon: '🎬' },
-  { id: 'lainnya', name: 'Lainnya', kind: 'out', limit: 400000, color: '#8a8d93', icon: '📦' },
+  { id: 'gaji', name: 'Gaji', kind: 'in', limit: 0, color: '#009e73', icon: '💼' },
+  { id: 'usaha', name: 'Usaha Sampingan', kind: 'in', limit: 0, color: '#56b4e9', icon: '🧁' },
+  { id: 'masuk-lain', name: 'Pemasukan Lain', kind: 'in', limit: 0, color: '#cc79a7', icon: '🎁' },
+  { id: 'dapur', name: 'Belanja Dapur', kind: 'out', limit: 3200000, color: '#e69f00', icon: '🛒' },
+  { id: 'transportasi', name: 'Transportasi', kind: 'out', limit: 900000, color: '#0072b2', icon: '🛵' },
+  { id: 'utilitas', name: 'Listrik & Air', kind: 'out', limit: 750000, color: '#d55e00', icon: '💡' },
+  { id: 'sekolah', name: 'Sekolah Anak', kind: 'out', limit: 1500000, color: '#56b4e9', icon: '🎒' },
+  { id: 'kesehatan', name: 'Kesehatan', kind: 'out', limit: 600000, color: '#cc79a7', icon: '🩺' },
+  { id: 'rumah', name: 'Rumah & Perabot', kind: 'out', limit: 500000, color: '#009e73', icon: '🏠' },
+  { id: 'komunikasi', name: 'Pulsa & Internet', kind: 'out', limit: 350000, color: '#6a3d9a', icon: '📶' },
+  { id: 'hiburan', name: 'Hiburan', kind: 'out', limit: 450000, color: '#b79f00', icon: '🎬' },
+  { id: 'lainnya', name: 'Lainnya', kind: 'out', limit: 400000, color: '#999999', icon: '📦' },
 ];
 
 // Satu baris per transaksi: { id, date (YYYY-MM-DD), type: 'in'|'out', cat, note, amount }.
