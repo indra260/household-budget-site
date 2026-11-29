@@ -112,7 +112,7 @@ export function dashboardView(month) {
     </article>
     <article class="card">
       <div class="card-head"><h2>Pengeluaran per Kategori</h2><a href="#/transaksi">Lihat transaksi →</a></div>
-      <p class="note catbars-note">Terurut dari terbesar — total ${rupiah(totals.expense)} bulan ini. Panjang batang sebanding dengan rupiahnya, jadi kategori terbesar langsung terlihat tanpa menebak irisan grafik lingkaran.</p>
+      <p class="note catbars-note">Terurut dari terbesar — total ${rupiah(totals.expense)} bulan ini. Panjang batang sebanding dengan rupiahnya, jadi kategori terbesar langsung terlihat.</p>
       ${categoryBars(usage, totals.expense)}
       <div class="focus-box">
         <strong>Fokus bulan ini:</strong>
@@ -358,18 +358,6 @@ export function plannerView({ month, calc = null, sim = null }) {
   <h2 class="section-title">Target Tabungan</h2>
   <section class="budget-grid">
     ${goals.map((g) => goalCard(g, month)).join('')}
-    <article class="card">
-      <h2>Target Baru</h2>
-      <form id="goal-form" class="stack-form">
-        <label>Nama target<input type="text" name="name" required maxlength="60" placeholder="cth. Dana pendidikan anak"></label>
-        <label>Emoji<input type="text" name="icon" maxlength="4" placeholder="🎯"></label>
-        <label>Target (Rp)<input type="number" name="target" required min="10000" step="any" placeholder="cth. 10000000"></label>
-        <label>Sudah terkumpul (Rp)<input type="number" name="saved" min="0" step="any" value="0"></label>
-        <label>Setoran per bulan (Rp)<input type="number" name="monthly" required min="1000" step="any" placeholder="cth. 500000"></label>
-        <label>Tenggat<input type="month" name="deadline" required value="${shiftMonth(month, 12)}"></label>
-        <button type="submit" class="btn-primary">Simpan Target</button>
-      </form>
-    </article>
   </section>
 
   <section class="grid-2">
@@ -403,6 +391,20 @@ export function plannerView({ month, calc = null, sim = null }) {
         <p>Sisa anggaran bulan ini naik dari ${rupiah(monthTotals(month).remaining)} menjadi <strong>${rupiah(monthTotals(month).remaining + simSaveMonth)}</strong>.</p>
       </div>
     </article>
+  </section>
+
+  <section class="card form-card">
+    <h2>Target Baru</h2>
+    <p class="note">Tambah target tabunganmu sendiri — langsung masuk ke daftar di atas dan ikut dihitung proyeksinya.</p>
+    <form id="goal-form" class="form-grid">
+      <label class="span-2">Nama target<input type="text" name="name" required maxlength="60" placeholder="cth. Dana pendidikan anak"></label>
+      <label>Emoji<input type="text" name="icon" maxlength="4" placeholder="🎯"></label>
+      <label>Target (Rp)<input type="number" name="target" required min="10000" step="any" placeholder="cth. 10000000"></label>
+      <label>Sudah terkumpul (Rp)<input type="number" name="saved" min="0" step="any" value="0"></label>
+      <label>Setoran per bulan (Rp)<input type="number" name="monthly" required min="1000" step="any" placeholder="cth. 500000"></label>
+      <label>Tenggat<input type="month" name="deadline" required value="${shiftMonth(month, 12)}"></label>
+      <div class="form-actions span-2"><button type="submit" class="btn-primary">Simpan Target</button></div>
+    </form>
   </section>
 
   <section class="grid-2">

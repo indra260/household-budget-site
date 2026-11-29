@@ -15,7 +15,9 @@ const navLinks = document.querySelectorAll('nav a[data-route]');
 
 let currentMonth = latestMonth();
 const txUi = { showForm: false, editingId: null, filters: { cat: 'all', type: 'all', q: '' } };
-const plannerUi = { calc: null, sim: null };
+// Kalkulator menampilkan contoh jawaban yang sudah dihitung sejak halaman dibuka
+// (angka bawaan form), bukan kotak kosong — pengguna tinggal mengubah angkanya.
+const plannerUi = { calc: { target: 10000000, monthly: 750000, deadlineMonths: 12 }, sim: null };
 
 function route() {
   const hash = location.hash || '#/';
