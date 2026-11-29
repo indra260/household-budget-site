@@ -27,9 +27,10 @@ setoran tiap target cukup cepat untuk tenggatnya.
 - **Anggaran** — batas bulanan untuk 9 kategori pengeluaran dengan indikator pemakaian
   (aman / hampir habis / lewat batas) dan form pengubah batas yang langsung berlaku.
 - **Perencana** — target tabungan dengan progres, perkiraan tanggal tercapai, tambah dana
-  dan target baru; kalkulator target tabungan (kapan tercapai & setoran untuk tenggat);
-  simulasi hemat per kategori (efek per bulan, per tahun, dan ke sisa anggaran); panel
-  aturan 50/30/20; daftar tagihan rutin dengan status lunas terbaca dari transaksi.
+  dan target baru; kalkulator target tabungan (kapan tercapai & setoran untuk tenggat,
+  jawaban contoh sudah terhitung saat halaman dibuka); simulasi hemat per kategori
+  (efek per bulan, per tahun, dan ke sisa anggaran); panel aturan 50/30/20; daftar
+  tagihan rutin dengan status lunas terbaca dari transaksi.
 - **Responsif** — tata letak menyesuaikan ponsel: kartu, grid anggaran, dan formulir
   runtuh rapi ke satu kolom di layar sempit.
 
@@ -61,7 +62,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | `app/main.js` | Router hash & penghubung semua form/tombol ke aksi |
 | `app/style.css` | Seluruh gaya & tata letak responsif |
 | `vendor/makefun-frontend.ts` | Pustaka dossier make.fun (vendored, tidak diubah) |
-| `screenshots/` | 4 tangkapan layar situs yang berjalan (dashboard persegi + 3 halaman desktop) |
+| `screenshots/` | 4 tangkapan layar situs yang berjalan (dashboard + transaksi + perencana desktop, dan halaman anggaran pada lebar ponsel 390px) |
 
 ## Lisensi
 
